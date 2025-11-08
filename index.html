@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 21st Birthday John! 🎉</title>
+<style>
+  /* Base styling */
+  body {
+    margin:0;
+    padding:0;
+    height:100vh;
+    overflow:hidden;
+    background: radial-gradient(circle at center, #0a0015 0%, #1a0035 60%, #000010 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family:"Poppins",sans-serif;
+    color:#fff;
+    text-align:center;
+  }
+
+  /* Floating photo */
+  #johnPhoto {
+    position:absolute;
+    bottom:-200px;
+    width:25vw;
+    max-width:180px;
+    min-width:120px;
+    aspect-ratio:1/1;
+    border-radius:50%;
+    object-fit:cover;
+    box-shadow:0 0 30px #d8b4fe,0 0 50px #ffd700;
+    opacity:0;
+    transition:all 2s ease;
+    z-index:10;
+  }
+
+  h1,h2 {
+    opacity:0;
+    transform:scale(0.8);
+    transition:all 1.5s ease;
+    z-index:10;
+  }
+
+  h1 {
+    font-size:6vw;
+    max-font-size:3em;
+    text-shadow:0 0 20px #ffd700,0 0 40px #a020f0;
+    margin-bottom:0.2em;
+  }
+
+  h2 {
+    font-size:3vw;
+    max-font-size:1.5em;
+    text-shadow:0 0 15px #ffd700,0 0 25px #a020f0;
+  }
+
+  /* Firework & confetti & spark */
+  .firework,.confetti,.spark {
+    position:absolute;
+    border-radius:50%;
+    pointer-events:none;
+  }
+
+  .firework { animation:explode 1.4s ease-out forwards; }
+  @keyframes explode { 0%{transform:scale(0);opacity:1;} 80%{transform:scale(1.5);opacity:1;} 100%{opacity:0;transform:scale(2.5);} }
+
+  .star {
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:#fff;
+    border-radius:50%;
+    animation:twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%,100%{opacity:0.3;transform:scale(0.7);} 50%{opacity:1;transform:scale(1.3);} }
+
+  @keyframes floatUp { 0%{bottom:-200px;opacity:0;transform:scale(0.6);} 50%{opacity:1;transform:scale(1);} 100%{bottom:80%;opacity:0.8;transform:scale(1.1);} }
+
+  @keyframes confettiFall { 0%{top:-10px;opacity:1;transform:rotate(0deg);} 100%{top:100vh;opacity:0;transform:rotate(360deg);} }
+
+  .confetti { width:8px; height:12px; background-color:hsl(var(--hue),80%,60%); top:-10px; animation:confettiFall linear forwards; }
+
+  .spark { width:6px; height:6px; background:radial-gradient(circle,#ffd700,#a020f0); opacity:0.8; animation:sparkle 2s linear infinite; }
+  @keyframes sparkle { 0%,100%{transform:scale(0.5);opacity:0.7;} 50%{transform:scale(1.2);opacity:1;} }
+
+  .click-star { position:absolute; width:10px; height:10px; background:radial-gradient(circle,#ffd700,#a020f0); border-radius:50%; animation:pop 1.5s ease-out forwards; }
+  @keyframes pop {0%{transform:scale(0);opacity:1;}100%{transform:scale(2);opacity:0;}}
+
+  /* Big 21 number */
+  #num21 {
+    position:absolute;
+    font-size:20vw;
+    max-font-size:10em;
+    font-weight:bold;
+    color:#ffd700;
+    text-shadow:0 0 20px #ffd700,0 0 40px #a020f0,0 0 60px #ffd700;
+    top:30%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    opacity:0;
+    animation:appear21 2s forwards 1s;
+    z-index:5;
+  }
+  @keyframes appear21 { 0%{opacity:0;transform:translate(-50%,-50%) scale(0);} 100%{opacity:1;transform:translate(-50%,-50%) scale(1);} }
+
+  /* Floating banners */
+  .banner {
+    position:absolute;
+    font-size:5vw;
+    max-font-size:3em;
+    font-weight:bold;
+    color:#ffd700;
+    text-shadow:0 0 20px #ffd700,0 0 40px #a020f0;
+    white-space:nowrap;
+    top:-10%;
+    left:-50%;
+    animation:bannerMove linear infinite;
+    z-index:6;
+  }
+  @keyframes bannerMove { 0%{transform:translate(0,0) rotate(-10deg);} 100%{transform:translate(150vw,120vh) rotate(10deg);} }
+</style>
+</head>
+<body>
+
+<div id="num21">21</div>
+<img id="johnPhoto" src="john.jpg" alt="John" />
+<h1 id="msg1">🎉 Happy 21st Birthday John! 💻✨</h1>
+<h2 id="msg2">“Keep dreaming big, coding boldly, and shining bright in everything you do!”</h2>
+
+<script>
+// Elements
+const msg1=document.getElementById("msg1");
+const msg2=document.getElementById("msg2");
+const photo=document.getElementById("johnPhoto");
+
+// Stars background
+for(let i=0;i<100;i++){
+  const s=document.createElement("div");
+  s.classList.add("star");
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDelay=Math.random()*3+"s";
+  document.body.appendChild(s);
+}
+
+// Confetti
+function createConfetti(){
+  const c=document.createElement("div");
+  c.classList.add("confetti");
+  c.style.left=Math.random()*100+"vw";
+  c.style.setProperty('--hue',Math.random()*360);
+  c.style.animationDuration=3+Math.random()*2+"s";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),5000);
+}
+
+// Spark particles around photo
+function createSpark(){
+  const s=document.createElement("div");
+  s.classList.add("spark");
+  s.style.left=(photo.offsetLeft+photo.offsetWidth/2 + (Math.random()*100-50))+"px";
+  s.style.top=(photo.offsetTop+photo.offsetHeight/2 + (Math.random()*100-50))+"px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),2000);
+}
+
+// Floating banners
+function createBanner(text){
+  const b=document.createElement("div");
+  b.classList.add("banner");
+  b.innerText=text;
+  b.style.top=Math.random()*20+"vh";
+  b.style.animationDuration=8+Math.random()*4+"s";
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),12000);
+}
+
+// Auto celebration
+window.onload=()=>{
+  // Photo & messages
+  photo.style.opacity=1;
+  photo.style.animation="floatUp 12s linear forwards";
+  msg1.style.opacity=1;
+  msg1.style.transform="scale(1)";
+  msg2.style.opacity=1;
+  msg2.style.transform="scale(1)";
+
+  // Fireworks
+  setInterval(()=>{
+    const fw=document.createElement("div");
+    fw.classList.add("firework");
+    fw.style.left=Math.random()*100+"vw";
+    fw.style.top=Math.random()*80+"vh";
+    fw.style.width=fw.style.height=Math.random()*20+10+"px";
+    fw.style.background=Math.random()>0.5?"#ffd700":"#a020f0";
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1500);
+  },300);
+
+  // Balloons
+  for(let i=0;i<25;i++){
+    const b=document.createElement("div");
+    b.classList.add("firework");
+    b.style.left=Math.random()*100+"vw";
+    b.style.bottom="-50px";
+    b.style.background=Math.random()>0.5?"#ffd700":"#a020f0";
+    b.style.width="20px";
+    b.style.height="25px";
+    b.style.borderRadius="50%";
+    b.style.animation="floatUp 12s linear forwards";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),12000);
+  }
+
+  // Confetti & sparks
+  setInterval(createConfetti,200);
+  setInterval(createSpark,150);
+
+  // Banners continuously
+  setInterval(()=>createBanner("🎉 Happy Birthday John! 🎉"),2000);
+
+  // Click stars
+  document.body.addEventListener("click",(e)=>{
+    const cs=document.createElement("div");
+    cs.classList.add("click-star");
+    cs.style.left=e.clientX+"px";
+    cs.style.top=e.clientY+"px";
+    document.body.appendChild(cs);
+    setTimeout(()=>cs.remove(),1500);
+  });
+
+  // Web Speech API singing
+  const synth=window.speechSynthesis;
+  const lyrics=[
+    "Happy birthday to you",
+    "Happy birthday to you",
+    "Happy birthday dear John",
+    "Happy 21st birthday to you"
+  ];
+  lyrics.forEach((line,i)=>{
+    const utter=new SpeechSynthesisUtterance(line);
+    utter.rate=0.9;
+    utter.pitch=1.2;
+    setTimeout(()=>synth.speak(utter),i*2500);
+  });
+};
+</script>
+</body>
+</html>
